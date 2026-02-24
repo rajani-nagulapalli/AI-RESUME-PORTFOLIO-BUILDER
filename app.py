@@ -1,100 +1,107 @@
 import streamlit as st
-from ai_helper import generate_ai_content
-st.set_page_config(page_title="AI Resume & Portfolio Builder", layout="wide")
 
-st.title("🚀 AI Resume & Portfolio Builder")
+st.set_page_config(page_title="AI Resume & Portfolio Builder")
 
-# ----------------------------
-# Student Details Form
-# ----------------------------
-st.header("Enter Your Details")
+st.title("📄 AI Resume & Portfolio Builder")
 
-name = st.text_input("Full Name")
-email = st.text_input("Email")
-phone = st.text_input("Phone")
-education = st.text_area("Education")
-skills = st.text_area("Skills")
-projects = st.text_area("Projects")
-experience = st.text_area("Experience")
-career_goal = st.text_area("Career Objective")
+st.write("""
+Many students struggle to present their skills in a professional format.
+This AI tool helps generate tailored resumes, cover letters, and portfolio content.
+""")
 
-col1, col2, col3 = st.columns(3)
+menu = st.tabs(["📄 Resume Generator", "✉ Cover Letter Generator", "🌐 Portfolio Builder"])
 
-# ----------------------------
-# Resume Generation
-# ----------------------------
-if col1.button("Generate Resume"):
+# ---------------- RESUME GENERATOR ----------------
+with menu[0]:
+    st.subheader("Generate Your Professional Resume")
 
-    prompt = f"""
-    Create a professional ATS-friendly resume.
+    name = st.text_input("Full Name")
+    email = st.text_input("Email")
+    phone = st.text_input("Phone Number")
+    education = st.text_area("Education Details")
+    skills = st.text_area("Skills")
+    projects = st.text_area("Projects")
+    experience = st.text_area("Work Experience")
 
-    Name: {name}
-    Email: {email}
-    Phone: {phone}
-    Education: {education}
-    Skills: {skills}
-    Projects: {projects}
-    Experience: {experience}
-    Career Goal: {career_goal}
+    if st.button("Generate Resume"):
+        if name and education and skills:
 
-    Make it clean, structured, and professional.
-    """
+            resume_output = f"""
+{name}
+Email: {email}
+Phone: {phone}
 
-    with st.spinner("Generating Resume..."):
-        result = generate_ai_content(prompt)
+EDUCATION:
+{education}
 
-    st.subheader("Generated Resume")
-    st.text_area("Resume Output", result, height=400)
+SKILLS:
+{skills}
 
+PROJECTS:
+{projects}
 
-# ----------------------------
-# Cover Letter Generation
-# ----------------------------
-if col2.button("Generate Cover Letter"):
+EXPERIENCE:
+{experience}
+            """
 
-    prompt = f"""
-    Write a professional cover letter for a student.
+            st.success("Resume Generated Successfully!")
+            st.text_area("Your Resume", resume_output, height=400)
+        else:
+            st.warning("Please fill required fields.")
 
-    Name: {name}
-    Email: {email}
-    Skills: {skills}
-    Projects: {projects}
-    Experience: {experience}
-    Career Goal: {career_goal}
+# ---------------- COVER LETTER ----------------
+with menu[1]:
+    st.subheader("Generate Cover Letter")
 
-    Keep it formal and job-ready.
-    """
+    company = st.text_input("Company Name")
+    role = st.text_input("Job Role")
 
-    with st.spinner("Generating Cover Letter..."):
-        result = generate_ai_content(prompt)
+    if st.button("Generate Cover Letter"):
+        if name and company and role:
 
-    st.subheader("Generated Cover Letter")
-    st.text_area("Cover Letter Output", result, height=400)
+            cover_letter = f"""
+Dear Hiring Manager,
 
+I am excited to apply for the position of {role} at {company}.
+With my background in {education} and skills in {skills},
+I am confident I can contribute to your organization.
 
-# ----------------------------
-# Portfolio Content Generation
-# ----------------------------
-if col3.button("Generate Portfolio Content"):
+Sincerely,
+{name}
+            """
 
-    prompt = f"""
-    Create personal portfolio website content.
+            st.success("Cover Letter Generated!")
+            st.text_area("Your Cover Letter", cover_letter, height=300)
+        else:
+            st.warning("Please fill required fields.")
 
-    Name: {name}
-    Skills: {skills}
-    Projects: {projects}
-    Experience: {experience}
-    Career Goal: {career_goal}
+# ---------------- PORTFOLIO ----------------
+with menu[2]:
+    st.subheader("Generate Portfolio Content")
 
-    Include:
-    - About Me
-    - Skills Section
-    - Projects Section
-    - Contact Section
-    """
+    about = st.text_area("Write About Yourself")
 
-    with st.spinner("Generating Portfolio Content..."):
-        result = generate_ai_content(prompt)
+    if st.button("Generate Portfolio"):
+        if name and about:
 
-    st.subheader("Generated Portfolio Content")
-    st.text_area("Portfolio Output", result, height=400)
+            portfolio = f"""
+Welcome to {name}'s Portfolio
+
+About Me:
+{about}
+
+Skills:
+{skills}
+
+Projects:
+{projects}
+
+Contact:
+Email: {email}
+Phone: {phone}
+            """
+
+            st.success("Portfolio Content Generated!")
+            st.text_area("Portfolio Output", portfolio, height=350)
+        else:
+            st.warning("Please provide details.")
